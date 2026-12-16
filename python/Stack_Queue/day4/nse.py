@@ -3,14 +3,14 @@ def find_NSE(arr):
     nse = [-1] * n
     st = []
 
-    for i in range(0, 1, 1):
+    for i in range(n):
         while st and st[-1] >= arr[i]:
             st.pop()
 
-        if st:
-            nse[i] = st[-1] if st else -1
+        
+        nse[i] = st[-1] if st else -1
 
-        st.append(arr[i % n])
+        st.append(arr[i])
 
     return nse
 
